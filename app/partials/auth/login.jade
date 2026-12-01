@@ -8,11 +8,14 @@
 doctype html
 
 div.wrapper
-    div.auth
+    div.auth.auth-login
+        div.orion-login-visual(aria-hidden="true")
         div.auth-container
             div.logo-svg
                 include ../../svg/logo-color.svg
             h1.logo Taiga
             h2.tagline(translate="COMMON.TAG_LINE_2")
+            h1.orion-login-title(translate="LOGIN_COMMON.ORION_TITLE")
+            p.orion-login-intro(translate="LOGIN_COMMON.ORION_INTRO")
 
             include ../includes/modules/login-form

@@ -28,7 +28,7 @@ html(lang="en", ng-attr-dir="{{ isRTL ? 'rtl' : 'ltr' }}")
         //- PRERENDER SERVICE: This is to know when the page is completely loaded.
         script(type='text/javascript').
             window.prerenderReady = false;
-            window.TAIGA_VERSION = '#{v}';
+            window.TAIGA_VERSION = new URL('#{v}', document.baseURI).pathname.slice(1);
             window.TAIGA_USER_PILOT_TOKEN = '#{userpilotToken}'
             window._taigaAvailableThemes = !{availableThemes};
 

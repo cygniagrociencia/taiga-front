@@ -8,8 +8,10 @@
 .login-form-container(tg-login)
     form.login-form(ng-if="defaultLoginEnabled")
         fieldset
+            label.orion-login-label(for="login-username", translate="LOGIN_COMMON.ORION_USERNAME")
             input(
                 type="text"
+                id="login-username"
                 autocorrect="off"
                 autocapitalize="none"
                 autofocus
@@ -20,8 +22,10 @@
             )
 
         fieldset.login-password
+            label.orion-login-label(for="login-password", translate="LOGIN_COMMON.ORION_PASSWORD")
             input(
                 type="password"
+                id="login-password"
                 name="password"
                 data-required="true"
                 placeholder="{{'LOGIN_COMMON.PLACEHOLDER_AUTH_PASSWORD' | translate}}"

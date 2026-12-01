@@ -1,0 +1,430 @@
+@font-face {
+    font-display: swap;
+    font-family: 'Archivo';
+    font-style: normal;
+    font-weight: 400 700;
+    src: url('../fonts/orion/archivo-latin.woff2') format('woff2');
+}
+
+h1 {
+    color: $orion-ink;
+    letter-spacing: -.025em;
+}
+
+.project-list-wrapper .project-list-title {
+    border-radius: .625rem;
+
+    h1 {
+        color: $orion-ink;
+        font-weight: $font-weight-bold;
+    }
+}
+
+.btn-big,
+.btn-small,
+.btn-filter,
+input[type='text'],
+input[type='number'],
+input[type='password'],
+input[type='url'],
+input[type='email'],
+input[type='date'],
+input[type='search'],
+select,
+textarea {
+    border-radius: .5rem;
+}
+
+.btn-filter {
+    background: $color-white;
+    border: 1px solid $orion-border;
+
+    &:hover,
+    &.active {
+        background: $primary-lighter;
+    }
+}
+
+tg-input-search input {
+    border-width: 1px;
+}
+
+.auth.auth-login {
+    align-items: stretch;
+    display: grid;
+    grid-template-columns: 53% minmax(0, 1fr);
+    grid-template-rows: minmax(min-content, 1fr);
+
+    .logo-svg,
+    .logo,
+    .tagline {
+        display: none;
+    }
+
+    .orion-login-visual {
+        background-color: $orion-charcoal;
+        background-image:
+            linear-gradient(165deg, rgba($orion-ink, .82), transparent 53%, rgba($orion-ink, .3)),
+            url('../images/orion/campo.webp');
+        background-position: center;
+        background-size: cover;
+        display: block;
+        padding: clamp(1.5rem, 4.5vw, 4rem);
+
+        &::before {
+            background: url('../svg/orion/logo.svg') left center / contain no-repeat;
+            content: '';
+            display: block;
+            filter: brightness(0) invert(1);
+            height: 2.75rem;
+            width: 11rem;
+        }
+    }
+
+    .auth-container {
+        align-self: center;
+        justify-self: center;
+        max-width: 33rem;
+        padding: 3rem clamp(1.5rem, 5vw, 4rem);
+        width: 100%;
+    }
+
+    .orion-login-title {
+        color: $orion-ink;
+        display: block;
+        font-size: clamp(2rem, 4.1vw, 3.25rem);
+        font-weight: 700;
+        letter-spacing: -.045em;
+        line-height: 1.05;
+        margin: 0 0 .75rem;
+    }
+
+    .orion-login-intro {
+        color: $orion-muted;
+        display: block;
+        font-size: 1.0625rem;
+        line-height: 1.5;
+        margin: 0 0 1rem;
+    }
+
+    .orion-login-label {
+        color: $orion-ink;
+        display: block;
+        font-size: .875rem;
+        font-weight: 650;
+        margin-bottom: .45rem;
+    }
+
+    fieldset {
+        margin-bottom: 1.125rem;
+    }
+
+    .login-form input {
+        background-color: $color-white;
+        border: 1px solid $orion-border;
+        border-radius: .625rem;
+        color: $orion-ink;
+        min-height: 2.9rem;
+        padding: .75rem;
+
+        &::placeholder {
+            color: transparent;
+        }
+
+        &:focus {
+            border-color: $orion-link;
+            outline: 2px solid $orion-link;
+            outline-offset: 2px;
+        }
+    }
+
+    .login-password .forgot-pass {
+        color: $orion-link;
+        display: inline-block;
+        margin-top: .65rem;
+        opacity: 1;
+        position: static;
+    }
+
+    .btn-small.full {
+        background: $orion-accent;
+        border-radius: 2rem;
+        color: $orion-ink;
+        font-weight: 700;
+        min-height: 2.9rem;
+        text-transform: none;
+
+        &:hover {
+            background: $orion-accent-hover;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $orion-link;
+            outline-offset: 3px;
+        }
+    }
+
+    @include until($tablet) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: clamp(8rem, 27vh, 13rem) minmax(min-content, 1fr);
+
+        .orion-login-visual {
+            background-position: center 42%;
+
+            &::before {
+                height: 2rem;
+                width: 8rem;
+            }
+        }
+
+        .auth-container {
+            align-self: start;
+            padding-block: 2rem;
+        }
+    }
+}
+
+.navbar {
+    background: $color-white;
+    box-shadow: 0 1px $orion-border;
+
+    .navbar-dropdown {
+        border: 1px solid $orion-border;
+        border-radius: .625rem;
+    }
+
+    .nav-left .logo {
+        align-items: center;
+        background: $orion-ink;
+        display: flex;
+        height: 100%;
+        justify-content: center;
+        padding-inline: 1.125rem;
+
+        &::before {
+            background: url('../svg/orion/logo.svg') center / contain no-repeat;
+            content: '';
+            filter: brightness(0) invert(1);
+            height: 1.55rem;
+            width: 6.2rem;
+        }
+
+        svg {
+            display: none;
+        }
+
+        @include until($tablet) {
+            flex: none;
+            padding-inline: .5rem;
+
+            &::before {
+                width: 4.75rem;
+            }
+        }
+    }
+
+    @include until($tablet) {
+        .nav-left,
+        .nav-left > .topnav-dropdown-wrapper,
+        .dropdown-project-list-projects {
+            min-width: 0;
+        }
+
+        .nav-right {
+            flex: none;
+        }
+
+        .dropdown-project-list-projects > span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .dropdown-project-list-projects .icon-folder {
+            flex: none;
+        }
+    }
+
+    @include until($mobile) {
+        .mobile-menu-toggle {
+            flex: 0 0 2.75rem;
+        }
+
+        .nav-left .logo {
+            padding-inline: .375rem;
+
+            &::before {
+                width: 3.5rem;
+            }
+        }
+
+        .nav-left > .topnav-dropdown-wrapper {
+            position: static;
+        }
+
+        .nav-left .navbar-dropdown {
+            inset-inline-start: .5rem;
+            max-width: calc(100% - 1rem);
+            min-width: 0;
+        }
+
+        .nav-right > a,
+        .nav-right .topnav-dropdown-wrapper > a {
+            padding-inline: .375rem;
+        }
+    }
+
+    @include until(360px) {
+        .dropdown-project-list-projects {
+            justify-content: center;
+            min-height: 2.75rem;
+            min-width: 2.75rem;
+
+            > span {
+                display: none;
+            }
+
+            .icon-folder {
+                margin-inline-end: 0;
+            }
+        }
+    }
+}
+
+.notification-message-success {
+    background: $orion-link;
+}
+
+tg-project-menu {
+    background: $orion-ink;
+
+    // The legacy loader declares its own token defaults on its shadow host.
+    tg-legacy-loader {
+        --color-black800: #{$orion-ink};
+        --color-black900: #{$orion-nav-active};
+        --color-gray400: #{$orion-column};
+        --color-link-primary: #{$orion-accent};
+        --color-solid-primary: #{$orion-accent};
+    }
+}
+
+.kanban-page {
+    background: $orion-paper;
+
+    @include until($tablet) {
+        min-height: calc(100vh - #{$navbar});
+    }
+}
+
+.kanban {
+    background: $orion-paper;
+    padding: 0 0 0 1.25rem;
+
+    .kanban-header {
+        padding: 1.125rem 1.25rem 1rem 0;
+    }
+
+    .kanban-header,
+    &.swimlane .kanban-header,
+    .kanban-table-header {
+        background: $orion-paper;
+    }
+
+    .kanban-title-row {
+        align-items: center;
+        background: $color-white;
+        border-bottom: 1px solid $orion-border;
+        display: flex;
+        gap: 1rem;
+        justify-content: space-between;
+        margin: -1.125rem -1.25rem .875rem;
+        padding: 1.125rem 1.25rem;
+
+        h1 {
+            color: $orion-ink;
+            font-size: clamp(1.7rem, 3.15vw, 2.125rem);
+            font-weight: 700;
+            letter-spacing: -.035em;
+            margin: 0;
+        }
+    }
+
+    .orion-kanban-add {
+        align-items: center;
+        background: $orion-accent;
+        border-radius: .5rem;
+        color: $orion-ink;
+        display: inline-flex;
+        flex: none;
+        font-weight: 650;
+        gap: .35rem;
+        text-transform: none;
+
+        svg {
+            fill: currentColor;
+        }
+
+        &:hover {
+            background: $orion-accent-hover;
+            color: $orion-ink;
+        }
+    }
+
+    .kanban-manager {
+        margin-top: .5rem;
+    }
+
+    .kanban-filter tg-filter {
+        background: $color-white;
+        border-color: $orion-border;
+        border-radius: .625rem;
+    }
+
+    .task-colum-name {
+        background: $orion-column;
+        border-radius: .625rem .625rem 0 0;
+        text-transform: none;
+    }
+
+    .deco-square {
+        border-radius: 50%;
+        flex: 0 0 .625rem;
+        height: .625rem;
+    }
+
+    .taskboard-column {
+        background: $orion-column;
+        border-radius: 0 0 .625rem .625rem;
+    }
+
+    .kanban-task-counter {
+        background: $color-white;
+        border-radius: 0 0 0 .375rem;
+        box-shadow: none;
+    }
+
+    .card {
+        border: 1px solid $orion-border;
+        border-radius: .625rem;
+        box-shadow: 0 .125rem .25rem rgba($orion-ink, .07);
+        margin: .625rem;
+
+        &:hover,
+        &:focus-within {
+            box-shadow: 0 .25rem .5rem rgba($orion-ink, .14);
+        }
+    }
+
+    @include until($tablet) {
+        padding: 0 .625rem .625rem;
+
+        .kanban-header {
+            padding: .75rem 0;
+        }
+
+        .kanban-title-row {
+            margin: -.75rem -.625rem .75rem;
+            padding: .875rem .625rem;
+        }
+    }
+}

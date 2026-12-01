@@ -368,19 +368,6 @@ gulp.task("main-css", function() {
         .pipe(livereload());
 });
 
-gulp.task("compile-theme", gulp.series(
-    "clear",
-    "scss-lint",
-    "sass-compile",
-    gulp.parallel("app-css", "vendor-css"),
-    "main-css",
-    function(done) {
-        themes.next();
-        done();
-    }));
-
-gulp.task("compile-themes", gulp.series(new Array(themes.size).fill('compile-theme')));
-
 gulp.task("styles", gulp.series(
     gulp.parallel("scss-lint", "sass-compile"),
     gulp.parallel("app-css", "vendor-css"),
@@ -619,13 +606,28 @@ gulp.task("copy-theme-images", function() {
         .pipe(gulp.dest(paths.distVersion + "/images/"  + themes.current.name));
 });
 
+gulp.task("copy-theme-assets", gulp.parallel("copy-theme-fonts", "copy-theme-images", "copy-theme-svg"));
+
+gulp.task("compile-theme", gulp.series(
+    "clear",
+    "scss-lint",
+    "sass-compile",
+    gulp.parallel("app-css", "vendor-css", "copy-theme-assets"),
+    "main-css",
+    function(done) {
+        themes.next();
+        done();
+    }));
+
+gulp.task("compile-themes", gulp.series(new Array(themes.size).fill('compile-theme')));
+
 gulp.task("copy-extras", function() {
     return gulp.src(paths.extras + "/*")
         .pipe(gulp.dest(paths.dist + "/"));
 });
 
 gulp.task("copy-ckeditor-translations", function() {
-    return gulp.src(paths.modules + "taiga-html-editor/packages/ckeditor5-build-classic/build/translations/*")
+    return gulp.src(paths.app + "locales/ckeditor/*.js")
         .pipe(gulp.dest(paths.distVersion + "/ckeditor-translations/"));
 });
 
@@ -645,12 +647,9 @@ gulp.task("link-images", gulp.series("copy-images", function(cb) {
 
 gulp.task("copy", gulp.parallel([
     "copy-fonts",
-    "copy-theme-fonts",
     "copy-images",
     "copy-emojis",
-    "copy-theme-images",
     "copy-svg",
-    "copy-theme-svg",
     "copy-extras",
     "copy-ckeditor-translations",
     "copy-hljs-languages"
@@ -735,6 +734,7 @@ gulp.task("default", gulp.series(
     "delete-tmp",
     gulp.parallel(
         "copy",
+        "copy-theme-assets",
         "styles",
         "app-watch",
         "jslibs-watch",

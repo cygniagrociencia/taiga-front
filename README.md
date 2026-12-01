@@ -8,6 +8,15 @@
 You can get the compiled version of this code in the
 [taiga-front-dist](http://github.com/taigaio/taiga-front-dist) repository
 
+## Orion theme
+
+`gulp deploy` builds the `taiga` and `orion` themes. Orion has dedicated sign-in and Kanban layouts and shares its palette, controls and project navigation across the rest of the app.
+Users can select `orion` under **User settings → User profile → Theme**.
+
+Orion is the default for the Cygni Docker deployment and for the example `conf.json`. The default applies to the sign-in page and to accounts without a theme preference. Set `DEFAULT_THEME=taiga` in the Compose environment to use the classic default. For a standalone frontend, set `defaultTheme` in `conf.json` and list both theme names in `themes` to offer both in user settings.
+
+The Orion logo and equipment photograph are from the [Orion website](https://orion.ind.br/). Archivo is distributed under the [SIL Open Font License](app/themes/orion/fonts/OFL.txt).
+
 ## Documentation
 
 Currently, we have authored three main documentation hubs:

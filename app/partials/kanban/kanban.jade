@@ -8,7 +8,7 @@
 doctype html
 
 tg-project-archived-warning
-div.wrapper(
+div.wrapper.kanban-page(
     ng-controller="KanbanController as ctrl"
     ng-init="section='kanban'"
 )
@@ -16,7 +16,17 @@ div.wrapper(
 
     section.main.kanban(ng-class="{ 'swimlane': swimlanesList.size }")
         .kanban-header
-            include ../includes/components/mainTitle
+            .kanban-title-row
+                include ../includes/components/mainTitle
+                button.btn-small.orion-kanban-add(
+                    type="button"
+                    variant="primary"
+                    ng-if="ctrl.initialLoad"
+                    ng-click="ctrl.addNewUs('standard')"
+                    tg-check-permission="add_us"
+                )
+                    tg-svg(svg-icon="icon-add")
+                    span(translate="KANBAN.ORION_ADD_US")
             .taskboard-actions
                 .kanban-table-options-start
                     button.btn-filter.e2e-open-filter(

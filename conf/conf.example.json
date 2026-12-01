@@ -9,9 +9,10 @@
     "debugInfo": false,
     "defaultLanguage": "pt-br",
     "themes": [
-        "taiga"
+        "taiga",
+        "orion"
     ],
-    "defaultTheme": "taiga",
+    "defaultTheme": "orion",
     "defaultLoginEnabled": true,
     "publicRegisterEnabled": true,
     "feedbackEnabled": true,

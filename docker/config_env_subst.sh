@@ -49,6 +49,12 @@ if [[ -z "${DEFAULT_LANGUAGE}" ]]; then
     export DEFAULT_LANGUAGE="en"
 fi
 
+# Only substitute a theme name that is safe to embed in JSON.
+if [[ ! "${DEFAULT_THEME}" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+    DEFAULT_THEME="orion"
+fi
+export DEFAULT_THEME
+
 # Debug
 if [[ -z "${DEBUG}" ]]; then
     export DEBUG="false"

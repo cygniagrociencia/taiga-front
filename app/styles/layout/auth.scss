@@ -1,3 +1,10 @@
+.orion-login-visual,
+.orion-login-title,
+.orion-login-intro,
+.orion-login-label {
+    display: none;
+}
+
 .auth {
     @include triangled-bg;
     align-items: center;

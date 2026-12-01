@@ -336,6 +336,10 @@
         "CREATE_ACCOUNT": "crie sua conta grátis aqui"
     },
     "LOGIN_COMMON": {
+        "ORION_TITLE": "Entrar no Taiga",
+        "ORION_INTRO": "Acesse o espaço de trabalho da equipe Orion.",
+        "ORION_USERNAME": "Usuário ou e-mail",
+        "ORION_PASSWORD": "Senha",
         "HEADER": "Eu já tenho um login Taiga",
         "PLACEHOLDER_AUTH_NAME": "Nome de usuário ou email (case sensitive)",
         "LINK_FORGOT_PASSWORD": "Esqueceu?",
@@ -1664,6 +1668,7 @@
         "TITLE_ACTION_FOLD": "Recolher coluna",
         "TITLE_ACTION_UNFOLD": "Abrir coluna",
         "TITLE_ACTION_ADD_US": "Adicionar nova história de usuário",
+        "ORION_ADD_US": "Nova história",
         "TITLE_ACTION_ADD_BULK": "Adicionar em massa",
         "ACTION_SHOW_ARCHIVED": "Mostrar arquivados",
         "ACTION_HIDE_ARCHIVED": "esconder arquivados",

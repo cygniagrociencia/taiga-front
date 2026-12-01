@@ -1,0 +1,57 @@
+@import '../taiga/variables';
+
+$orion-ink: #151419;
+$orion-charcoal: #211f24;
+$orion-nav-active: #35251d;
+$orion-muted: #625b58;
+$orion-surface: #faf8f5;
+$orion-paper: #f7f4ef;
+$orion-column: #eee9e2;
+$orion-border: #ded7ce;
+$orion-accent: #f56f10;
+$orion-accent-hover: #ff852c;
+$orion-link: #a84608;
+
+$font-family-regular: 'Archivo', Arial, Helvetica, sans-serif;
+$font-family-medium: $font-family-regular;
+$font-weight-medium: 550;
+$font-weight-bold: 670;
+
+$color-solid-primary: $orion-accent;
+$color-link-primary: $orion-link;
+$color-link-tertiary: $orion-muted;
+$color-gray100: $orion-surface;
+$color-gray200: $orion-paper;
+$color-gray300: $orion-column;
+$color-gray400: $orion-border;
+$color-gray800: $orion-muted;
+$color-black600: #554d47;
+$color-black700: #3f3834;
+$color-black800: $orion-charcoal;
+$color-black900: $orion-ink;
+
+$grey-02: $orion-surface;
+$grey-05: $orion-paper;
+$grey-10: $orion-column;
+$grey-20: $orion-border;
+$grey-50: #716863;
+$grey-60: $orion-muted;
+$grey-70: #463f3c;
+$grey-80: $orion-charcoal;
+$grey-90: $orion-ink;
+$blackish: $grey-90;
+$grayer: $grey-70;
+$gray: $grey-60;
+$gray-light: $grey-50;
+$whitish: $grey-10;
+$mass-white: $grey-05;
+$tertiary: $orion-border;
+
+$primary: $orion-link;
+$primary-50: #f8aa72;
+$primary-25: #ffe6cf;
+$primary-10: #fff3e6;
+$primary-light: $orion-accent;
+$primary-lighter: $primary-10;
+$primary-dark: $orion-link;
+$primary-background: $primary-25;

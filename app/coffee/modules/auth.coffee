@@ -75,6 +75,8 @@ class AuthService extends taiga.Service
     _getUserTheme: ->
         compiledThemes = window._taigaAvailableThemes
         defaultTheme = @config.get("defaultTheme") || "taiga"
+        if !compiledThemes.includes(defaultTheme)
+            defaultTheme = "taiga"
 
         if !_.includes(@config.get("themes"), @rootscope.user?.theme) || !compiledThemes.includes(@rootscope.user?.theme)
             return defaultTheme
@@ -126,6 +128,7 @@ class AuthService extends taiga.Service
         @rootscope.auth = null
         @rootscope.user = null
         @storage.remove("userInfo")
+        @._setTheme()
 
     setRefreshToken: (token) ->
         @storage.set("refresh", token)

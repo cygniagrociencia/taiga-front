@@ -7,6 +7,10 @@
     padding: 1rem 0 0 1rem;
     position: relative;
 
+    .orion-kanban-add {
+        display: none;
+    }
+
     &.swimlane {
         .kanban-manager {
             height: 100%;

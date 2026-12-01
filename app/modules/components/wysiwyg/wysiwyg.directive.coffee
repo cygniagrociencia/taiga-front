@@ -6,9 +6,11 @@
 # Copyright (c) 2021-present Kaleidos INC
 ###
 
-# cp -r node_modules/taiga-html-editor/packages/ckeditor5-build-classic/build/translations ../taiga-front/extras
-
 taiga = @.taiga
+
+editorLocales =
+    'zh-hans': 'zh-cn'
+    'zh-hant': 'zh'
 
 Wysiwyg = ($translate, $confirm, $storage, wysiwygService, animationFrame, tgLoader, analytics, $location, $attachmentsFullService) ->
     link = ($scope, $el, $attrs) ->
@@ -97,7 +99,8 @@ Wysiwyg = ($translate, $confirm, $storage, wysiwygService, animationFrame, tgLoa
             textEditor.placeholder = $scope.placeholder
             setHtmlEditor(text)
             textEditor.mode = $scope.mode
-            textEditor.lan = $translate.preferredLanguage()
+            locale = $translate.preferredLanguage()
+            textEditor.lan = editorLocales[locale] || locale
             textEditor.uploadFunction = $scope.onUploadFile
             textEditor.members = $scope.project.members.map (member) =>
                 return Object.assign(member, {
