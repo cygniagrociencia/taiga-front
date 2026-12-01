@@ -184,21 +184,6 @@ describe "AttachmentsController", ->
 
         expect(mocks.attachmentsFullService.loadAttachments).to.have.been.calledWith('us', 30, 3)
 
-    it "reorder attachments", () ->
-        mocks.attachmentsFullService.reorderAttachment = sinon.spy()
-
-        ctrl = $controller("AttachmentsFull")
-
-        file = Immutable.Map()
-
-        ctrl.projectId = 3
-        ctrl.objId = 30
-        ctrl.type = 'us'
-
-        ctrl.reorderAttachment(file, 5)
-
-        expect(mocks.attachmentsFullService.reorderAttachment).to.have.been.calledWith(30, 'us', file, 5)
-
     it "update attachment", () ->
         mocks.attachmentsFullService.updateAttachment = sinon.spy()
 

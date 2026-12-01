@@ -293,6 +293,9 @@ taiga.truncate = truncate
 taiga.debounce = debounce
 taiga.debounceLeading = debounceLeading
 taiga.startswith = startswith
+attachmentNameCollator = new Intl.Collator('pt-BR', {sensitivity: 'base'})
+taiga.compareAttachmentNames = (left, right) -> attachmentNameCollator.compare(left || '', right || '')
+
 taiga.sizeFormat = sizeFormat
 taiga.stripTags = stripTags
 taiga.replaceTags = replaceTags

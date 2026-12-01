@@ -141,10 +141,6 @@ tg-attachments-simple {
                 fill: $color-link-red;
             }
         }
-        a.settings:has(.icon-draggable) {
-            cursor: move;
-            touch-action: none;
-        }
     }
     .editable-attachment-deprecated {
         display: flex;

@@ -59,6 +59,10 @@ sizeFormat = =>
 
 module.filter("sizeFormat", sizeFormat)
 
+module.filter "attachmentsByFilename", ->
+    (attachments) ->
+        attachments?.slice().sort (left, right) -> taiga.compareAttachmentNames(left.filename, right.filename)
+
 toMutableFilter =  ->
     toMutable = (js) ->
       return js.toJS()

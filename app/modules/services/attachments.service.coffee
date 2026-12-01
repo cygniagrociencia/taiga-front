@@ -57,7 +57,7 @@ class AttachmentsService
 
     list: (type, objId, projectId) ->
         return @rs.attachments.list(type, objId, projectId).then (attachments) =>
-            return attachments.sortBy (attachment) => attachment.get('order')
+            return attachments.sortBy ((attachment) -> attachment.get('name')), taiga.compareAttachmentNames
 
     get: (type, id) ->
         return @rs.attachments.get(@.types[type], id)
@@ -79,13 +79,6 @@ class AttachmentsService
         promise = @rs.attachments.create(type, projectId, objId, file, from_comment)
 
         promise.then null, @.saveError.bind(this, file)
-
-        return promise
-
-    bulkUpdateOrder: (objectId, type, afterAttachmentId, bulkAttachments) ->
-        promise = @rs.attachments.bulkAttachments(objectId, type, afterAttachmentId, bulkAttachments)
-
-        promise.then null, @.saveError.bind(this, null)
 
         return promise
 

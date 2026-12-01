@@ -169,25 +169,37 @@ describe "tgAttachmentsFullService", ->
                 expect(attachmentsFullService.attachments.size).to.be.equal(3)
                 done()
 
-    it "reorder attachments", (done) ->
-        deferred = $q.defer();
-        attachments = Immutable.fromJS([
-            {file: {id: 0, is_deprecated: false, order: 0, is_deprecated: false}},
-            {file: {id: 1, is_deprecated: true, order: 1, is_deprecated: false}},
-            {file: {id: 2, is_deprecated: true, order: 2, is_deprecated: false}},
-            {file: {id: 3, is_deprecated: false, order: 3, is_deprecated: false}},
-            {file: {id: 4, is_deprecated: true, order: 4, is_deprecated: false}}
+    it "keeps existing and uploading attachments in alphabetical order", () ->
+        attachmentsFullService._attachments = Immutable.fromJS([
+            {file: {id: 1, name: 'Zebra.txt'}},
+            {file: {id: 2, name: 'café.txt', is_deprecated: true}},
+            {file: {id: 3, name: 'Álbum.txt'}}
         ])
+        deferred = $q.defer()
+        pending = {name: 'banana.txt'}
+        mocks.attachmentsService.validate = sinon.stub().returns(true)
+        mocks.attachmentsService.upload.returns(deferred.promise)
+        mocks.rootScope.$broadcast = sinon.spy()
 
-        mocks.attachmentsService.bulkUpdateOrder = sinon.stub()
-        mocks.attachmentsService.bulkUpdateOrder.returns(deferred.promise)
-        deferred.resolve()
+        uploaded = attachmentsFullService.addAttachment(1, 2, 'us', pending)
+        expect(attachmentsFullService.attachmentsVisible.map((row) ->
+            row.get('upload')?.name || row.getIn(['file', 'name'])).toJS()).to.eql([
+                'Álbum.txt', 'banana.txt', 'Zebra.txt'
+            ])
 
-        attachmentsFullService._attachments = attachments
+        attachmentsFullService.toggleDeprecatedsVisible()
+        expect(attachmentsFullService.attachmentsVisible.map((row) ->
+            row.get('upload')?.name || row.getIn(['file', 'name'])).toJS()).to.eql([
+                'Álbum.txt', 'banana.txt', 'café.txt', 'Zebra.txt'
+            ])
 
-        attachmentsFullService.reorderAttachment(1, 'us', attachments.get(1), 0).then () ->
-            expect(attachmentsFullService.attachments.get(0)).to.be.equal(attachments.get(1))
-            done()
+        uploaded.then () ->
+            expect(attachmentsFullService.attachmentsVisible.map((row) ->
+                row.getIn(['file', 'name'])).toJS()).to.eql([
+                    'Álbum.txt', 'banana.txt', 'café.txt', 'Zebra.txt'
+                ])
+        deferred.resolve(Immutable.fromJS({id: 4, name: pending.name}))
+        return uploaded
 
     it "update attachment", () ->
         attachments = Immutable.fromJS([

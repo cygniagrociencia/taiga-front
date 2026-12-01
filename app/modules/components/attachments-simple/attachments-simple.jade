@@ -43,7 +43,7 @@ section.attachments.attachment-simple(tg-attachments-drop="vm.addAttachments(fil
     .attachments-empty(ng-if="!vm.attachments.size")
         div {{'ATTACHMENT.DROP' | translate}}
     .attachment-body.attachment-list
-        .single-attachment(tg-repeat="attachment in vm.attachments track by $index")
+        .single-attachment(tg-repeat="attachment in vm.attachmentsByName track by $index")
             .attachment-name
                 tg-svg(svg-icon="icon-attachment")
                 span {{attachment.get('name')}}

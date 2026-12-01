@@ -31,9 +31,6 @@ class AttachmentsFullController
         taiga.defineImmutableProperty @, 'attachmentsVisible', () => return @attachmentsFullService.attachmentsVisible
         taiga.defineImmutableProperty @, 'deprecatedsVisible', () => return @attachmentsFullService.deprecatedsVisible
 
-    uploadingAttachments: () ->
-        return @attachmentsFullService.uploadingAttachments
-
     addAttachment: (file) ->
         editable = (@.mode == 'list')
 
@@ -71,9 +68,6 @@ class AttachmentsFullController
                 onSuccess = () => askResponse.finish()
 
                 @attachmentsFullService.deleteAttachment(toDeleteAttachment, @.type).then(onSuccess, onError)
-
-    reorderAttachment: (attachment, newIndex) ->
-        @attachmentsFullService.reorderAttachment(@.objId, @.type, attachment, newIndex)
 
     updateAttachment: (toUpdateAttachment) ->
         @attachmentsFullService.updateAttachment(toUpdateAttachment, @.type)

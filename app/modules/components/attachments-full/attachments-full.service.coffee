@@ -18,7 +18,7 @@ class AttachmentsFullService extends taiga.Service
         @._deprecatedsCount = 0
         @._attachmentsVisible = Immutable.List()
         @._deprecatedsVisible = false
-        @.uploadingAttachments = []
+        @._uploadingAttachments = Immutable.List()
         @.types = @attachmentsService.types
 
         taiga.defineImmutableProperty @, 'attachments', () => return @._attachments
@@ -31,6 +31,8 @@ class AttachmentsFullService extends taiga.Service
         @.regenerate()
 
     regenerate: () ->
+        @._attachments = @._attachments.sortBy ((attachment) -> attachment.getIn(['file', 'name'])),
+                                                taiga.compareAttachmentNames
         @._deprecatedsCount = @._attachments.count (it) -> it.getIn(['file', 'is_deprecated'])
 
         if @._deprecatedsVisible
@@ -38,15 +40,23 @@ class AttachmentsFullService extends taiga.Service
         else
             @._attachmentsVisible = @._attachments.filter (it) -> !it.getIn(['file', 'is_deprecated'])
 
+        if @._uploadingAttachments.size
+            @._attachmentsVisible = @._attachmentsVisible.concat(@._uploadingAttachments).sortBy(
+                ((entry) -> entry.get('upload')?.name || entry.getIn(['file', 'name'])),
+                taiga.compareAttachmentNames)
+
     addAttachment: (projectId, objId, type, file, editable = true, comment = false) ->
         promise = @q (resolve, reject) =>
             if @attachmentsService.validate(file)
-                @.uploadingAttachments.push(file)
+                pending = Immutable.Map({upload: file, uploadId: _.uniqueId('upload-')})
+                @._uploadingAttachments = @._uploadingAttachments.push(pending)
+                @.regenerate()
+
+                removePending = => @._uploadingAttachments = @._uploadingAttachments.filter (entry) -> entry != pending
 
                 uploadPromise = @attachmentsService.upload(file, objId, projectId, type, comment)
                 uploadPromise.then (uploadedFile) =>
-                    @.uploadingAttachments = @.uploadingAttachments.filter (uploading) ->
-                        return uploading != file
+                    removePending()
 
                     attachment = Immutable.Map()
                     attachment = attachment.merge({
@@ -60,6 +70,10 @@ class AttachmentsFullService extends taiga.Service
                     @.regenerate()
                     @rootScope.$broadcast("attachment:create")
                     resolve(attachment)
+                , (error) =>
+                    removePending()
+                    @.regenerate()
+                    reject(error)
             else
                 reject(new Error(file))
 
@@ -76,59 +90,38 @@ class AttachmentsFullService extends taiga.Service
                     file: file
                 })
 
+            @.regenerate()
             @rootScope.$broadcast("attachments:loaded", @._attachments)
 
-            @.regenerate()
-
     deleteAttachment: (toDeleteAttachment, type) ->
+        id = toDeleteAttachment.getIn(['file', 'id'])
         onSuccess = () =>
-            @._attachments = @._attachments.filter (attachment) -> attachment != toDeleteAttachment
+            @._attachments = @._attachments.filter (attachment) -> attachment.getIn(['file', 'id']) != id
 
             @.regenerate()
 
-        return @attachmentsService.delete(type, toDeleteAttachment.getIn(['file', 'id'])).then(onSuccess)
-
-    reorderAttachment: (objectId, type, attachment, newIndex) ->
-        oldIndex = @.attachments.findIndex (it) -> it == attachment
-
-        attachments = @.attachments.remove(oldIndex)
-        attachments = attachments.splice(newIndex, 0, attachment)
-
-        attachments = attachments.map (x, i) -> x.setIn(['file', 'order'], i + 1)
-        @._attachments = attachments
-        @.regenerate()
-
-        afterAttachmentId = null
-
-        if newIndex > 0
-            previousAttachment = @.attachments.get(newIndex - 1)
-            afterAttachmentId = previousAttachment.getIn(['file', 'id'])
-
-        return @attachmentsService.bulkUpdateOrder(
-            objectId,
-            type,
-            afterAttachmentId,
-            [attachment.getIn(['file', 'id'])],
-        )
+        return @attachmentsService.delete(type, id).then(onSuccess)
 
     updateAttachment: (toUpdateAttachment, type) ->
-        index = @._attachments.findIndex (attachment) ->
-            return attachment.getIn(['file', 'id']) == toUpdateAttachment.getIn(['file', 'id'])
-
-        oldAttachment = @._attachments.get(index)
+        id = toUpdateAttachment.getIn(['file', 'id'])
+        oldAttachment = @._attachments.find (attachment) -> attachment.getIn(['file', 'id']) == id
+        return if !oldAttachment
 
         patch = taiga.patch(oldAttachment.get('file'), toUpdateAttachment.get('file'))
 
         if toUpdateAttachment.get('loading')
-            @.setAttachments(index, toUpdateAttachment)
+            @.setAttachment(toUpdateAttachment)
         else
             if _.isEmpty(patch)
-                @.setAttachments(index, toUpdateAttachment)
+                @.setAttachment(toUpdateAttachment)
             else
-                return @attachmentsService.patch(toUpdateAttachment.getIn(['file', 'id']), type, patch).then () =>
-                    @.setAttachments(index, toUpdateAttachment)
+                return @attachmentsService.patch(id, type, patch).then () =>
+                    @.setAttachment(toUpdateAttachment)
 
-    setAttachments: (index, toUpdateAttachment) ->
+    setAttachment: (toUpdateAttachment) ->
+        id = toUpdateAttachment.getIn(['file', 'id'])
+        index = @._attachments.findIndex (attachment) -> attachment.getIn(['file', 'id']) == id
+        return if index == -1
         @._attachments = @._attachments.set(index, toUpdateAttachment)
 
         @.regenerate()

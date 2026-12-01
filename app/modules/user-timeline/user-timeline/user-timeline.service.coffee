@@ -126,7 +126,10 @@ class UserTimelineService extends taiga.Service
 
         if timeline.getIn(['data', 'value_diff', 'key']) == 'attachments' &&
           timeline.hasIn(['data', 'value_diff', 'value', 'new'])
-            timeline = timeline.set('attachments', timeline.getIn(['data', 'value_diff', 'value', 'new']))
+            attachments = timeline.getIn(['data', 'value_diff', 'value', 'new'])
+            if Immutable.List.isList(attachments)
+                attachments = attachments.sortBy ((attachment) -> attachment.get('filename')), taiga.compareAttachmentNames
+            timeline = timeline.set('attachments', attachments)
 
         return timeline
 

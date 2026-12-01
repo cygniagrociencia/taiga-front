@@ -7,13 +7,13 @@
 
 .diff-attachments-new(
     ng-if="vm.diff.new.length"
-    ng-repeat="newAttachment in vm.diff.new"
+    ng-repeat="newAttachment in vm.diff.new | attachmentsByFilename"
 )
     span.key(translate="ACTIVITY.NEW_ATTACHMENT")
     span.diff {{newAttachment.filename}}
 .diff-attachments-update(
     ng-if="vm.diff.changed.length"
-    ng-repeat="editAttachment in vm.diff.changed"
+    ng-repeat="editAttachment in vm.diff.changed | attachmentsByFilename"
 ) 
     span.key(
         translate="ACTIVITY.UPDATED_ATTACHMENT"
@@ -38,7 +38,7 @@
         
 .diff-attachments-deleted(
     ng-if="vm.diff.deleted.length"
-    ng-repeat="deletedAttachment in vm.diff.deleted"
+    ng-repeat="deletedAttachment in vm.diff.deleted | attachmentsByFilename"
 )
     span.key(translate="ACTIVITY.DELETED_ATTACHMENT")
     span.diff {{deletedAttachment.filename}}

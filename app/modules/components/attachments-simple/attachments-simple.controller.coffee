@@ -12,6 +12,9 @@ class AttachmentsSimpleController
     ]
 
     constructor: (@attachmentsService) ->
+        sortByName = _.memoize (attachments) ->
+            attachments?.sortBy ((attachment) -> attachment.get('name')), taiga.compareAttachmentNames
+        taiga.defineImmutableProperty @, 'attachmentsByName', () => sortByName(@.attachments)
 
     addAttachment: (file) ->
         attachment = Immutable.fromJS({
